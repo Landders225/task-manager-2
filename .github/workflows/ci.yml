@@ -1,7 +1,13 @@
 name: CI
+
 on:
   push:
     branches: ["main"]
+
+permissions:
+  contents: read
+  packages: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -10,6 +16,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+
       - run: npm ci
       - run: npx prisma generate
       - run: npm run build
